@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Black Goose Bistro | Pizza-on-Demand</title>
+
+    <style>
+      body {
+        font-family: Georgia, serif;
+        font-size: 12px;
+        color: #222;
+        margin: 20px;
+        background: white;
+      }
+
+      .container {
+        max-width: 350px;
+        margin: auto;
+      }
+
+      h1 {
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+
+      p {
+        line-height: 1.3;
+      }
+
+      fieldset {
+        border: 1px solid #aaa;
+        margin-top: 12px;
+        padding: 8px;
+      }
+
+      legend {
+        font-weight: bold;
+      }
+
+      label {
+        display: block;
+        margin: 4px 0;
+      }
+
+      input[type="text"],
+      input[type="tel"],
+      input[type="email"],
+      textarea {
+        display: block;
+        width: 95%;
+        padding: 3px;
+        border: 1px solid #aaa;
+        margin-top: 3px;
+        font-family: Georgia, serif;
+        font-size: 11px;
+      }
+
+      textarea {
+        height: 30px;
+      }
+
+      input[type="radio"],
+      input[type="checkbox"] {
+        margin-right: 3px;
+      }
+
+      input[type="number"] {
+        width: 40px;
+      }
+
+      button {
+        font-family: Georgia, serif;
+        font-size: 10px;
+        margin-top: 8px;
+        padding: 4px 8px;
+        cursor: pointer;
+      }
+
+      .submit {
+        background-color: #1685c7;
+        color: white;
+        border: none;
+      }
+
+      .reset {
+        border: 1px solid #ccc;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Black Goose Bistro | Pizza-on-Demand</h1>
+
+      <p>
+        Our 12" wood-fired pizzas are available for delivery. Build your custom
+        pizza and we'll deliver it within an hour.
+      </p>
+
+      <form id="pizzaForm">
+        <fieldset>
+          <legend>Your Information</legend>
+
+          <label>
+            Name:
+            <input type="text" id="name" required />
+          </label>
+
+          <label>
+            Address:
+            <input type="text" id="address" required />
+          </label>
+
+          <label>
+            Telephone Number:
+            <input type="tel" id="phone" required />
+          </label>
+
+          <label>
+            Email:
+            <input type="email" id="email" required />
+          </label>
+
+          <label>
+            Delivery instructions:
+            <textarea id="instructions" maxlength="400"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Design Your Dream Pizza:</legend>
+
+          <p>Pizza specs</p>
+
+          <b>Crust (Choose one):</b>
+
+          <label>
+            <input type="radio" name="crust" value="White" checked />
+            Classic white
+          </label>
+
+          <label>
+            <input type="radio" name="crust" value="Multigrain" />
+            Multigrain
+          </label>
+
+          <label>
+            <input type="radio" name="crust" value="Cheese-stuffed crust" />
+            Cheese-stuffed crust
+          </label>
+
+          <label>
+            <input type="radio" name="crust" value="Gluten-free" />
+            Gluten-free
+          </label>
+
+          <br />
+
+          <b>Toppings (Choose as many as you want):</b>
+
+          <label>
+            <input type="checkbox" name="topping" value="Red sauce" checked />
+            Red sauce
+          </label>
+
+          <label>
+            <input type="checkbox" name="topping" value="White sauce" />
+            White sauce
+          </label>
+
+          <label>
+            <input type="checkbox" name="topping" value="Mozzarella Cheese" />
+            Mozzarella Cheese
+          </label>
+
+          <label>
+            <input type="checkbox" name="topping" value="Pepperoni" />
+            Pepperoni
+          </label>
+
+          <label>
+            <input type="checkbox" name="topping" value="Mushrooms" />
+            Mushrooms
+          </label>
+
+          <label>
+            <input type="checkbox" name="topping" value="Peppers" />
+            Peppers
+          </label>
+
+          <label>
+            <input type="checkbox" name="topping" value="Anchovies" />
+            Anchovies
+          </label>
+
+          <br />
+
+          <b>Number</b>
+
+          <label>
+            How many pizzas:
+            <input
+              type="number"
+              id="quantity"
+              min="1"
+              max="10"
+              value="1"
+              required
+            />
+          </label>
+
+          <button type="submit" class="submit">Bring me a pizza!</button>
+
+          <button type="reset" class="reset">Reset</button>
+        </fieldset>
+      </form>
+    </div>
+
+    <script>
+      document
+        .getElementById("pizzaForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const toppings = [];
+
+          document
+            .querySelectorAll('input[name="topping"]:checked')
+            .forEach(function (item) {
+              toppings.push(item.value);
+            });
+
+          const data = {
+            name: document.getElementById("name").value,
+            address: document.getElementById("address").value,
+            phone: document.getElementById("phone").value,
+            email: document.getElementById("email").value,
+            instructions: document.getElementById("instructions").value,
+            crust: document.querySelector('input[name="crust"]:checked').value,
+            toppings: toppings,
+            quantity: document.getElementById("quantity").value,
+          };
+
+          localStorage.setItem("pizzaOrder", JSON.stringify(data));
+
+          window.location.href = "hasil.html";
+        });
+    </script>
+  </body>
+</html>
